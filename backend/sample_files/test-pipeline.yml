@@ -1,0 +1,13 @@
+image: atlassian/default-image:3
+
+pipelines:
+  default:
+    - step:
+        name: Build
+        script:
+          - echo "Building"
+
+    - step:
+        name: Deploy
+        script:
+          - echo "Deploying"
