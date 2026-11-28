@@ -1,3 +1,4 @@
+let generatedRunbook = "";
 async function uploadFile() {
 
     const fileInput =
@@ -20,9 +21,30 @@ async function uploadFile() {
             }
         );
 
-    const data =
-        await response.json();
+    const data = await response.json();
+	generatedRunbook = data.runbook;
 
     document.getElementById("output")
         .innerText = data.runbook;
+}
+function downloadRunbook() {
+
+    const blob = new Blob(
+    [generatedRunbook],
+    { type: "text/markdown" }
+);
+
+const url =
+    window.URL.createObjectURL(blob);
+
+const a =
+    document.createElement("a");
+
+a.href = url;
+
+a.download = "runbook.md";
+
+a.click();
+
+window.URL.revokeObjectURL(url);
 }
